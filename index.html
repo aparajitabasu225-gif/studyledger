@@ -85,6 +85,7 @@ body.dark{--bg:#151725;--panel:#202438;--text:#eef0fb;--muted:#a3abc2;--line:#34
 <div id="modalRoot"></div><div class="toast" id="toast"></div>
 <script>
 const KEY='studyledger_v1';
+const REMEMBER_KEY=KEY+'_remembered_user';
 const defaultSteps=['Watch lecture / one-shot','Study notes','Read NCERT / textbook','Complete DPP','Practice MCQs','Revise and analyse mistakes'];
 const yakeenSteps=['Watch Yakeen lecture','Make / complete class notes','Read NCERT line by line','Complete Yakeen DPP','Solve module questions','Attempt chapter test','Analyse mistakes and revise'];
 let users=JSON.parse(localStorage.getItem(KEY+'_users')||'{}'), currentUser=null, data=null, authMode='login', activePage='dashboard';
@@ -126,14 +127,16 @@ function deleteTemplate(id){if(confirm('Delete this template?')){data.templates=
 function saveTemplate(){let name=$('templateName').value.trim(),steps=$('templateSteps').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!name||!steps.length)return toast('Add a template name and at least one step.');data.templates.push({id:uid(),name,steps});$('templateName').value='';$('templateSteps').value='';save();renderTemplates();toast('Template saved.')}
 function exportData(){let blob=new Blob([JSON.stringify({format:'StudyLedger',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studyledger-backup.json';a.click();URL.revokeObjectURL(url);toast('JSON backup exported.')}
 function importData(file){let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result),d=obj.data||obj;if(!Array.isArray(d.subjects)||!Array.isArray(d.templates))throw Error();if(!confirm('Import will replace your current StudyLedger data. Continue?'))return;data=d;data.theme=data.theme==='dark'?'dark':'light';save();render();toast('Data imported.')}catch(e){toast('That JSON file is not a valid StudyLedger backup.')}};r.readAsText(file)}
-$('authForm').addEventListener('submit',e=>{e.preventDefault();let name=$('authName').value.trim(),pass=$('authPassword').value;if(!name||!pass)return;if(authMode==='register'){if(users[name])return toast('That username already exists.');users[name]=pass;saveUsers();currentUser=name;data=seed();save();startApp()}else{if(!users[name]||users[name]!==pass)return toast('Name or password is incorrect.');currentUser=name;data=JSON.parse(localStorage.getItem(KEY+'_data_'+name)||'null')||seed();save();startApp()}});
+$('authForm').addEventListener('submit',e=>{e.preventDefault();let name=$('authName').value.trim(),pass=$('authPassword').value;if(!name||!pass)return;if(authMode==='register'){if(users[name])return toast('That username already exists.');users[name]=pass;saveUsers();currentUser=name;localStorage.setItem(REMEMBER_KEY,name);data=seed();save();startApp()}else{if(!users[name]||users[name]!==pass)return toast('Name or password is incorrect.');currentUser=name;localStorage.setItem(REMEMBER_KEY,name);data=JSON.parse(localStorage.getItem(KEY+'_data_'+name)||'null')||seed();save();startApp()}});
 $('toggleAuth').onclick=e=>{e.preventDefault();authMode=authMode==='login'?'register':'login';$('authTitle').textContent=authMode==='login'?'Welcome back':'Create your account';$('authSubtitle').textContent=authMode==='login'?'Sign in to continue your study journey.':'Choose a name and password for this browser.';$('authSubmit').textContent=authMode==='login'?'Log in':'Create account';$('toggleAuth').textContent=authMode==='login'?'Create a local account':'Back to login'};
 function startApp(){$('authScreen').classList.add('hidden');$('app').style.display='block';render();page('dashboard')}
-$('logoutBtn').onclick=()=>{save();currentUser=null;data=null;$('app').style.display='none';$('authScreen').classList.remove('hidden');$('authForm').reset();authMode='login';$('authTitle').textContent='Welcome back';$('authSubmit').textContent='Log in'};
+$('logoutBtn').onclick=()=>{save();currentUser=null;data=null;$('app').style.display='none';$('authScreen').classList.remove('hidden');$('authForm').reset();localStorage.removeItem(REMEMBER_KEY);authMode='login';$('authTitle').textContent='Welcome back';$('authSubmit').textContent='Log in'};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('themeBtn').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';save();render()};
 $('exportBtn').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
 $('quickAdd').onclick=()=>openChapterModal();$('addChapterBtn').onclick=()=>openChapterModal();$('addSubjectBtn').onclick=addSubject;$('chapterSearch').oninput=renderSubjects;$('saveTemplateBtn').onclick=saveTemplate;$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+// Resume the last signed-in account on this device. No password is stored in the remember-me flag.
+(function restoreRememberedSession(){const remembered=localStorage.getItem(REMEMBER_KEY);if(remembered && Object.prototype.hasOwnProperty.call(users,remembered)){currentUser=remembered;data=JSON.parse(localStorage.getItem(KEY+'_data_'+remembered)||'null')||seed();save();startApp();}else{localStorage.removeItem(REMEMBER_KEY);}})();
 </script>
 
 <script>
@@ -168,4 +171,4 @@ window.addEventListener('appinstalled', () => {
 </script>
 
 </body>
-</html>
+</html> 
