@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#6c63d9">
+<meta name="description" content="StudyLedger — your syllabus and chapter progress tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>StudyLedger</title>
+<style>
+:root{--bg:#f5f6fb;--panel:#fff;--text:#20243a;--muted:#747b91;--line:#e7e9f1;--accent:#6c63d9;--accent2:#eeeefe;--good:#22966b;--warn:#d18a27;--bad:#d45b68;--shadow:0 8px 28px #25264a0c}
+body.dark{--bg:#151725;--panel:#202438;--text:#eef0fb;--muted:#a3abc2;--line:#343a52;--accent:#a39bff;--accent2:#302e52;--good:#58c99b;--warn:#e7b45d;--bad:#f0808b;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:white;font-weight:650}button.secondary{background:var(--accent2);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);padding:7px}button.danger{background:#fae9eb;color:#b73e4d}body.dark button.danger{background:#492a36;color:#ff9aa5}.app{display:none;min-height:100vh}.sidebar{width:245px;background:var(--panel);border-right:1px solid var(--line);padding:24px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{font-size:21px;font-weight:850;letter-spacing:-.8px;margin:2px 9px 28px}.brand span{color:var(--accent)}.nav-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;margin:17px 10px 7px}.nav button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;background:transparent;color:var(--muted);margin:3px 0;padding:11px 12px}.nav button.active,.nav button:hover{background:var(--accent2);color:var(--accent)}.sidebar-bottom{margin-top:auto}.main{margin-left:245px;padding:30px;max-width:1500px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.topbar h1{margin:0;font-size:27px;letter-spacing:-.8px}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:28px;margin-top:7px}.progress{height:9px;border-radius:20px;background:var(--line);overflow:hidden}.progress>i{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .2s}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin:17px 0}.panel h2{font-size:17px;margin:0 0 15px}.subject-row{margin:15px 0}.subject-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.subject-head b{font-size:14px}.subject-head span{color:var(--muted);font-size:13px}.bar-list{display:grid;gap:15px}.step-row{display:flex;align-items:center;gap:10px;font-size:13px}.step-row span:first-child{width:110px;color:var(--muted)}.step-row .progress{flex:1}.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.status-box{background:var(--bg);border-radius:12px;padding:13px}.status-box b{font-size:22px;display:block}.status-box span{font-size:12px;color:var(--muted)}.queue-item,.chapter-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.queue-item:last-child,.chapter-item:last-child{border:0}.pill{font-size:11px;font-weight:750;padding:4px 8px;border-radius:30px;background:var(--accent2);color:var(--accent);white-space:nowrap}.pill.done{background:#e1f5ec;color:#19835d}.pill.progressing{background:#fff1d9;color:#a86c13}body.dark .pill.done{background:#1d4439;color:#76ddb2}body.dark .pill.progressing{background:#4c3b24;color:#f2c477}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject-card{margin:13px 0}.subject-card h3{margin:0;font-size:16px}.chapter-list{margin-top:10px}.chapter-meta{font-size:12px;color:var(--muted);margin-top:3px}.chapter-actions{display:flex;align-items:center;gap:6px}.iconbtn{background:transparent;color:var(--muted);padding:7px}.checklist{display:grid;gap:10px;margin:15px 0}.checkline{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.checkline input{accent-color:var(--accent);margin-top:5px}.checkline span{flex:1}.checkline small{display:block;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.hidden{display:none!important}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}.auth h1{margin:0 0 5px}.auth p{color:var(--muted);margin:0 0 20px}.note{font-size:12px;color:var(--muted);margin-top:15px}.toast{position:fixed;bottom:20px;right:20px;background:var(--text);color:var(--panel);padding:11px 16px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.2s;z-index:20}.toast.show{opacity:1;transform:none}.modal-back{position:fixed;inset:0;background:#10122588;display:grid;place-items:center;padding:15px;z-index:10}.modal{background:var(--panel);border-radius:18px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0}.mobile-menu{display:none}
+@media(max-width:850px){.sidebar{width:205px}.main{margin-left:205px;padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:620px){.sidebar{transform:translateX(-100%);transition:.2s;width:260px}.sidebar.open{transform:none;box-shadow:0 0 0 100vmax #0006}.main{margin:0;padding:18px}.mobile-menu{display:inline-block}.topbar h1{font-size:22px}.stats{gap:9px}.stat strong{font-size:23px}.panel{padding:16px}.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="authScreen" class="auth-wrap">
+ <div class="auth">
+  <div class="brand">Study<span>Ledger</span></div>
+  <h1 id="authTitle">Welcome back</h1><p id="authSubtitle">Sign in to continue your study journey.</p>
+  <form id="authForm">
+   <div class="field"><label>Your name</label><input id="authName" autocomplete="username" required maxlength="40" placeholder="Enter your name"></div>
+   <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="4" placeholder="At least 4 characters"></div>
+   <button id="authSubmit" style="width:100%">Log in</button>
+  </form>
+  <p class="note">New here? <a href="#" id="toggleAuth">Create a local account</a></p>
+  <p class="note">Your account and study data stay in this browser. This is a personal offline tracker, not a secure online account system.</p>
+ </div>
+</section>
+<div id="app" class="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand">Study<span>Ledger</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+   <button class="active" data-page="dashboard">◫ &nbsp; Dashboard</button>
+   <button data-page="subjects">▤ &nbsp; Subjects & chapters</button>
+   <button data-page="templates">▧ &nbsp; Checklist templates</button>
+  </nav>
+  <div class="nav-label">PREFERENCES</div>
+  <nav class="nav">
+   <button id="themeBtn">◐ &nbsp; Toggle light / dark</button>
+   <button id="exportBtn">⇩ &nbsp; Export JSON</button>
+   <button id="importBtn">⇧ &nbsp; Import JSON</button>
+<button id="installBtn" class="hidden">＋ &nbsp; Install StudyLedger</button>
+   <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </nav>
+  <div class="sidebar-bottom">
+   <div class="nav-label">ACCOUNT</div>
+   <div id="userLabel" class="muted" style="padding:7px 10px;font-size:13px"></div>
+   <button class="secondary" id="logoutBtn" style="width:100%">Log out</button>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu secondary" id="menuBtn">☰</button><div><h1 id="pageTitle">Dashboard</h1><div class="muted" id="pageSubtitle">A clear view of your progress.</div></div></div><button id="quickAdd">＋ Add chapter</button></header>
+  <section id="dashboardPage">
+   <div class="stats">
+    <div class="panel stat"><small>Overall progress</small><strong id="overallPct">0%</strong><div class="progress"><i id="overallBar"></i></div></div>
+    <div class="panel stat"><small>Subjects</small><strong id="subjectCount">0</strong><span class="muted">In your workspace</span></div>
+    <div class="panel stat"><small>Chapters completed</small><strong id="doneCount">0</strong><span class="muted" id="chapterTotal">0 chapters total</span></div>
+    <div class="panel stat"><small>Checklist steps</small><strong id="stepPct">0%</strong><span class="muted">Across all chapters</span></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><h2>Progress by subject</h2><div id="subjectProgress" class="bar-list"></div></div>
+    <div class="panel"><h2>Chapter status</h2><div id="statusBreakdown" class="status-grid"></div><div class="muted" style="font-size:12px;margin-top:14px">Status is calculated from checklist completion.</div></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><h2>Step-wise progress across all chapters</h2><div id="stepAnalytics" class="bar-list"></div></div>
+    <div class="panel"><h2>Up next</h2><div id="upNext"></div></div>
+   </div>
+  </section>
+  <section id="subjectsPage" class="hidden">
+   <div class="toolbar" style="margin-bottom:15px"><input class="search" id="chapterSearch" placeholder="Search subjects or chapters…" style="max-width:330px"><button id="addSubjectBtn">＋ Add subject</button><button class="secondary" id="addChapterBtn">＋ Add chapter</button></div>
+   <div id="subjectsList"></div>
+  </section>
+  <section id="templatesPage" class="hidden">
+   <div class="panel"><h2>Reusable checklist templates</h2><p class="muted">Apply a template when creating a chapter. You can edit every step on an individual chapter later.</p><div id="templateList"></div></div>
+   <div class="panel" style="margin-top:16px"><h2>Create a template</h2><div class="field"><label>Template name</label><input id="templateName" placeholder="e.g. My revision routine"></div><div class="field"><label>Checklist steps (one per line)</label><textarea id="templateSteps" rows="5" class="field input" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)" placeholder="Watch lecture&#10;Study notes&#10;Read NCERT&#10;Complete DPP"></textarea></div><button id="saveTemplateBtn">Save template</button></div>
+  </section>
+ </main>
+</div>
+<div id="modalRoot"></div><div class="toast" id="toast"></div>
+<script>
+const KEY='studyledger_v1';
+const defaultSteps=['Watch lecture / one-shot','Study notes','Read NCERT / textbook','Complete DPP','Practice MCQs','Revise and analyse mistakes'];
+const yakeenSteps=['Watch Yakeen lecture','Make / complete class notes','Read NCERT line by line','Complete Yakeen DPP','Solve module questions','Attempt chapter test','Analyse mistakes and revise'];
+let users=JSON.parse(localStorage.getItem(KEY+'_users')||'{}'), currentUser=null, data=null, authMode='login', activePage='dashboard';
+const $=id=>document.getElementById(id);
+function saveUsers(){localStorage.setItem(KEY+'_users',JSON.stringify(users))}
+function save(){if(currentUser){localStorage.setItem(KEY+'_data_'+currentUser,JSON.stringify(data));}}
+function seed(){return {theme:'light',subjects:[{id:uid(),name:'Physics',chapters:[{id:uid(),name:'Basic Maths',steps:defaultSteps.map(x=>({name:x,done:false})),created:Date.now()}]},{id:uid(),name:'Chemistry',chapters:[]},{id:uid(),name:'Botany',chapters:[]},{id:uid(),name:'Zoology',chapters:[]}],templates:[{id:uid(),name:'Yakeen Standard',steps:yakeenSteps},{id:uid(),name:'Simple chapter routine',steps:defaultSteps}]}}
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function allChapters(){return data.subjects.flatMap(s=>s.chapters.map(c=>({...c,subject:s.name,subjectId:s.id})))}
+function stats(){let chapters=allChapters(),total=chapters.length,done=chapters.filter(c=>c.steps.length&&c.steps.every(x=>x.done)).length,steps=chapters.flatMap(c=>c.steps),completed=steps.filter(s=>s.done).length;return {chapters,total,done,steps,completed,pct:steps.length?Math.round(completed/steps.length*100):0,overall:total?Math.round(chapters.reduce((a,c)=>a+(c.steps.length?c.steps.filter(s=>s.done).length/c.steps.length:0),0)/total*100):0}}
+function chapterStatus(c){let n=c.steps.filter(s=>s.done).length;return n===c.steps.length&&n>0?'Completed':n?'In progress':'Not started'}
+function render(){document.body.classList.toggle('dark',data.theme==='dark');$('userLabel').textContent='Signed in as '+currentUser;let st=stats();$('overallPct').textContent=st.overall+'%';$('overallBar').style.width=st.overall+'%';$('subjectCount').textContent=data.subjects.length;$('doneCount').textContent=st.done;$('chapterTotal').textContent=st.total+' chapters total';$('stepPct').textContent=st.pct+'%';
+ $('subjectProgress').innerHTML=data.subjects.length?data.subjects.map(s=>{let cs=s.chapters, p=cs.length?Math.round(cs.reduce((a,c)=>a+(c.steps.length?c.steps.filter(x=>x.done).length/c.steps.length:0),0)/cs.length*100):0;return `<div class="subject-row"><div class="subject-head"><b>${esc(s.name)}</b><span>${p}% · ${cs.length} chapters</span></div><div class="progress"><i style="width:${p}%"></i></div></div>`}).join(''):'<div class="empty">Add a subject to begin.</div>';
+ let counts=['Not started','In progress','Completed'].map(x=>st.chapters.filter(c=>chapterStatus(c)===x).length);$('statusBreakdown').innerHTML=counts.map((n,i)=>`<div class="status-box"><b>${n}</b><span>${['Not started','In progress','Completed'][i]}</span></div>`).join('');
+ let names=[...new Set(st.steps.map(x=>x.name))];$('stepAnalytics').innerHTML=names.length?names.map(name=>{let relevant=st.steps.filter(x=>x.name===name),p=Math.round(relevant.filter(x=>x.done).length/relevant.length*100);return `<div class="step-row"><span title="${esc(name)}">${esc(name.length>17?name.slice(0,16)+'…':name)}</span><div class="progress"><i style="width:${p}%"></i></div><b style="width:35px;text-align:right">${p}%</b></div>`}).join(''):'<div class="empty">Checklist analytics will appear here.</div>';
+ let next=st.chapters.filter(c=>chapterStatus(c)!=='Completed').slice(0,5);$('upNext').innerHTML=next.length?next.map(c=>`<div class="queue-item"><div><b>${esc(c.name)}</b><div class="chapter-meta">${esc(c.subject)} · ${c.steps.filter(x=>x.done).length}/${c.steps.length} steps</div></div><span class="pill ${chapterStatus(c)==='In progress'?'progressing':''}">${chapterStatus(c)}</span></div>`).join(''):'<div class="empty">All chapters completed. Amazing work!</div>';
+ renderSubjects();renderTemplates();
+}
+function renderSubjects(){let q=($('chapterSearch')?.value||'').toLowerCase();$('subjectsList').innerHTML=data.subjects.map(s=>{let chapters=s.chapters.filter(c=>(s.name+' '+c.name).toLowerCase().includes(q));let p=s.chapters.length?Math.round(s.chapters.reduce((a,c)=>a+(c.steps.length?c.steps.filter(x=>x.done).length/c.steps.length:0),0)/s.chapters.length*100):0;return `<div class="panel subject-card"><div class="subject-head"><div><h3>${esc(s.name)}</h3><span>${s.chapters.length} chapters</span></div><div class="toolbar"><span class="pill">${p}% complete</span><button class="iconbtn" onclick="renameSubject('${s.id}')">Rename</button><button class="iconbtn" onclick="deleteSubject('${s.id}')">Delete</button></div></div><div class="progress"><i style="width:${p}%"></i></div><div class="chapter-list">${chapters.length?chapters.map(c=>`<div class="chapter-item"><div style="min-width:0"><b>${esc(c.name)}</b><div class="chapter-meta">${c.steps.filter(x=>x.done).length}/${c.steps.length} checklist steps</div></div><div class="chapter-actions"><span class="pill ${chapterStatus(c)==='Completed'?'done':chapterStatus(c)==='In progress'?'progressing':''}">${chapterStatus(c)}</span><button class="iconbtn" onclick="openChapter('${s.id}','${c.id}')">Open</button><button class="iconbtn" onclick="deleteChapter('${s.id}','${c.id}')">✕</button></div></div>`).join(''):'<div class="empty">No chapters here yet.</div>'}</div><button class="secondary" style="margin-top:10px" onclick="openChapterModal('${s.id}')">＋ Add chapter</button></div>`}).join('')||'<div class="empty">No subjects yet. Add your first subject.</div>'}
+function renderTemplates(){$('templateList').innerHTML=data.templates.map(t=>`<div class="queue-item"><div><b>${esc(t.name)}</b><div class="chapter-meta">${t.steps.length} checklist steps</div><div class="chapter-meta">${t.steps.map(esc).join(' · ')}</div></div><button class="danger" onclick="deleteTemplate('${t.id}')">Delete</button></div>`).join('')}
+function page(p){activePage=p;['dashboard','subjects','templates'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==p));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('pageTitle').textContent={dashboard:'Dashboard',subjects:'Subjects & chapters',templates:'Checklist templates'}[p];$('pageSubtitle').textContent={dashboard:'A clear view of your progress.',subjects:'Organise your syllabus and track each chapter.',templates:'Build reusable chapter workflows.'}[p];$('sidebar').classList.remove('open')}
+function openModal(title,body,submitText,callback){$('modalRoot').innerHTML=`<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="ghost" onclick="closeModal()">✕</button></div><div id="modalBody">${body}</div><div class="toolbar" style="justify-content:flex-end;margin-top:18px"><button class="secondary" onclick="closeModal()">Cancel</button><button id="modalSave">${submitText}</button></div></div></div>`;$('modalSave').onclick=callback;$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
+function closeModal(){$('modalRoot').innerHTML=''}
+function openChapterModal(subjectId=null){let subjectOptions=data.subjects.map(s=>`<option value="${s.id}" ${s.id===subjectId?'selected':''}>${esc(s.name)}</option>`).join('');let templates=data.templates.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');openModal('Add a chapter',`<div class="field"><label>Subject</label><select id="mSubject">${subjectOptions}</select></div><div class="field"><label>Chapter name</label><input id="mChapter" placeholder="e.g. Units and Measurements"></div><div class="field"><label>Checklist template</label><select id="mTemplate"><option value="">Default checklist</option>${templates}</select></div><div class="field"><label>Custom steps (optional, one per line; overrides template)</label><textarea id="mSteps" rows="5" placeholder="Watch lecture&#10;Study notes&#10;Complete DPP" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)"></textarea></div>`,'Create chapter',()=>{let sid=$('mSubject').value,name=$('mChapter').value.trim(),tid=$('mTemplate').value,custom=$('mSteps').value.trim();if(!sid||!name)return toast('Choose a subject and enter a chapter name.');let t=data.templates.find(x=>x.id===tid);let steps=custom?custom.split('\n').map(x=>x.trim()).filter(Boolean):(t?t.steps:defaultSteps);data.subjects.find(s=>s.id===sid).chapters.push({id:uid(),name,steps:steps.map(name=>({name,done:false})),created:Date.now()});save();closeModal();render();toast('Chapter added.')})}
+function addSubject(){openModal('Add a subject',`<div class="field"><label>Subject name</label><input id="mSubjectName" placeholder="e.g. Biology"></div>`,'Add subject',()=>{let name=$('mSubjectName').value.trim();if(!name)return toast('Enter a subject name.');if(data.subjects.some(s=>s.name.toLowerCase()===name.toLowerCase()))return toast('That subject already exists.');data.subjects.push({id:uid(),name,chapters:[]});save();closeModal();render();toast('Subject added.')})}
+function renameSubject(id){let s=data.subjects.find(x=>x.id===id);openModal('Rename subject',`<div class="field"><label>Subject name</label><input id="mRename" value="${esc(s.name)}"></div>`,'Save',()=>{let n=$('mRename').value.trim();if(n){s.name=n;save();render();closeModal()}})}
+function deleteSubject(id){let s=data.subjects.find(x=>x.id===id);if(confirm(`Delete ${s.name} and all its chapters?`)){data.subjects=data.subjects.filter(x=>x.id!==id);save();render()}}
+function deleteChapter(sid,cid){if(confirm('Delete this chapter and its checklist?')){let s=data.subjects.find(x=>x.id===sid);s.chapters=s.chapters.filter(c=>c.id!==cid);save();render()}}
+function openChapter(sid,cid){let s=data.subjects.find(x=>x.id===sid),c=s.chapters.find(x=>x.id===cid);let body=`<div class="field"><label>Chapter name</label><input id="editChapterName" value="${esc(c.name)}"></div><div class="muted" style="font-size:12px">Tick off each step as you complete it. Changes save automatically.</div><div class="checklist">${c.steps.map((step,i)=>`<label class="checkline"><input type="checkbox" ${step.done?'checked':''} onchange="toggleStep('${sid}','${cid}',${i},this.checked)"><span>${esc(step.name)}<small>${step.done?'Completed':'Not completed'}</small></span><button type="button" class="iconbtn" onclick="renameStep('${sid}','${cid}',${i})">✎</button><button type="button" class="iconbtn" onclick="removeStep('${sid}','${cid}',${i})">✕</button></label>`).join('')}</div><div class="field"><label>Add a checklist step</label><div class="toolbar"><input id="newStep" placeholder="e.g. Revise formulas" style="flex:1;min-width:160px"><button type="button" class="secondary" onclick="addStep('${sid}','${cid}')">Add step</button></div></div><div class="field"><label>Replace checklist (one step per line)</label><textarea id="replaceSteps" rows="3" placeholder="Paste or type one step per line" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)"></textarea><button type="button" class="secondary" onclick="replaceChecklist('${sid}','${cid}')">Replace checklist</button></div>`;
+ openModal('Chapter checklist',body,'Save chapter',()=>{let n=$('editChapterName').value.trim();if(n)c.name=n;save();closeModal();render();toast('Chapter saved.')})}
+function toggleStep(sid,cid,i,v){let c=data.subjects.find(s=>s.id===sid).chapters.find(c=>c.id===cid);c.steps[i].done=v;save();render();openChapter(sid,cid)}
+function addStep(sid,cid){let v=$('newStep').value.trim();if(!v)return;data.subjects.find(s=>s.id===sid).chapters.find(c=>c.id===cid).steps.push({name:v,done:false});save();openChapter(sid,cid);render()}
+function removeStep(sid,cid,i){let c=data.subjects.find(s=>s.id===sid).chapters.find(c=>c.id===cid);c.steps.splice(i,1);save();openChapter(sid,cid);render()}
+function renameStep(sid,cid,i){let c=data.subjects.find(s=>s.id===sid).chapters.find(c=>c.id===cid),v=prompt('Edit checklist step name:',c.steps[i].name);if(v&&v.trim()){c.steps[i].name=v.trim();save();openChapter(sid,cid);render()}}
+function replaceChecklist(sid,cid){let v=$('replaceSteps').value.trim();if(!v)return;let c=data.subjects.find(s=>s.id===sid).chapters.find(c=>c.id===cid);c.steps=v.split('\n').map(x=>x.trim()).filter(Boolean).map(name=>({name,done:false}));save();openChapter(sid,cid);render()}
+function deleteTemplate(id){if(confirm('Delete this template?')){data.templates=data.templates.filter(t=>t.id!==id);save();renderTemplates()}}
+function saveTemplate(){let name=$('templateName').value.trim(),steps=$('templateSteps').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!name||!steps.length)return toast('Add a template name and at least one step.');data.templates.push({id:uid(),name,steps});$('templateName').value='';$('templateSteps').value='';save();renderTemplates();toast('Template saved.')}
+function exportData(){let blob=new Blob([JSON.stringify({format:'StudyLedger',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studyledger-backup.json';a.click();URL.revokeObjectURL(url);toast('JSON backup exported.')}
+function importData(file){let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result),d=obj.data||obj;if(!Array.isArray(d.subjects)||!Array.isArray(d.templates))throw Error();if(!confirm('Import will replace your current StudyLedger data. Continue?'))return;data=d;data.theme=data.theme==='dark'?'dark':'light';save();render();toast('Data imported.')}catch(e){toast('That JSON file is not a valid StudyLedger backup.')}};r.readAsText(file)}
+$('authForm').addEventListener('submit',e=>{e.preventDefault();let name=$('authName').value.trim(),pass=$('authPassword').value;if(!name||!pass)return;if(authMode==='register'){if(users[name])return toast('That username already exists.');users[name]=pass;saveUsers();currentUser=name;data=seed();save();startApp()}else{if(!users[name]||users[name]!==pass)return toast('Name or password is incorrect.');currentUser=name;data=JSON.parse(localStorage.getItem(KEY+'_data_'+name)||'null')||seed();save();startApp()}});
+$('toggleAuth').onclick=e=>{e.preventDefault();authMode=authMode==='login'?'register':'login';$('authTitle').textContent=authMode==='login'?'Welcome back':'Create your account';$('authSubtitle').textContent=authMode==='login'?'Sign in to continue your study journey.':'Choose a name and password for this browser.';$('authSubmit').textContent=authMode==='login'?'Log in':'Create account';$('toggleAuth').textContent=authMode==='login'?'Create a local account':'Back to login'};
+function startApp(){$('authScreen').classList.add('hidden');$('app').style.display='block';render();page('dashboard')}
+$('logoutBtn').onclick=()=>{save();currentUser=null;data=null;$('app').style.display='none';$('authScreen').classList.remove('hidden');$('authForm').reset();authMode='login';$('authTitle').textContent='Welcome back';$('authSubmit').textContent='Log in'};
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+$('themeBtn').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';save();render()};
+$('exportBtn').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+$('quickAdd').onclick=()=>openChapterModal();$('addChapterBtn').onclick=()=>openChapterModal();$('addSubjectBtn').onclick=addSubject;$('chapterSearch').oninput=renderSubjects;$('saveTemplateBtn').onclick=saveTemplate;$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+</script>
+
+<script>
+let deferredInstallPrompt = null;
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration failed:', err));
+  });
+}
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.classList.remove('hidden');
+});
+document.addEventListener('click', async (event) => {
+  if (event.target && event.target.closest('#installBtn')) {
+    if (!deferredInstallPrompt) {
+      alert('If installation is available, use your browser menu and choose “Install app” or “Add to Home screen”.');
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById('installBtn').classList.add('hidden');
+  }
+});
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.classList.add('hidden');
+});
+</script>
+
+</body>
+</html>
